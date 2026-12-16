@@ -1,0 +1,423 @@
+{
+  "current": [
+    {
+      "url": "https://www.busup.com/es-es/busup",
+      "name": "BUSUP",
+      "category": {
+        "en": "Corporate mobility",
+        "es": "Movilidad corporativa"
+      },
+      "featured": true
+    },
+    {
+      "url": "https://amobamedic.com/",
+      "name": "AmobaMedic",
+      "category": {
+        "en": "Clinical management",
+        "es": "Gestión clínica"
+      },
+      "featured": true
+    },
+    {
+      "url": "https://encontretrabajo.cl/",
+      "name": "Encontré Trabajo",
+      "category": {
+        "en": "Job portal in Chile",
+        "es": "Portal de empleo en Chile"
+      },
+      "featured": true
+    },
+    {
+      "url": "https://lyccourier.info/",
+      "name": "L&C Courier",
+      "category": {
+        "en": "Logistics portal",
+        "es": "Portal de logística"
+      },
+      "featured": false
+    },
+    {
+      "url": "https://binnops.com/",
+      "name": "Binnops",
+      "category": {
+        "en": "Industrial digital twins",
+        "es": "Gemelos digitales industriales"
+      },
+      "featured": true
+    },
+    {
+      "url": "https://rymveterinaria.com/",
+      "name": "RyM Veterinaria",
+      "category": {
+        "en": "Veterinary services and store",
+        "es": "Servicios veterinarios y tienda"
+      },
+      "featured": true
+    },
+    {
+      "url": "https://saludelearning.com/",
+      "name": "Salud ELearning",
+      "category": {
+        "en": "Online learning",
+        "es": "Formación en línea"
+      },
+      "featured": true
+    }
+  ],
+  "archive": [
+    {
+      "slug": "ayrca",
+      "localized": {
+        "en": {
+          "name": "Ayrca",
+          "category": "Food processing",
+          "alt": "Screenshot of Ayrca",
+          "paragraphs": [
+            "Website for Ayrca, a company with more than 35 years of experience handling and processing fish."
+          ],
+          "action": {
+            "url": "http://ayrcapez.com/",
+            "label": "Visit site"
+          }
+        },
+        "es": {
+          "name": "Ayrca",
+          "category": "Procesamiento de alimentos",
+          "alt": "Captura de Ayrca",
+          "paragraphs": [
+            "Sitio web de Ayrca, una empresa con más de 35 años en el manejo y procesamiento del pescado."
+          ],
+          "action": {
+            "url": "http://ayrcapez.com/",
+            "label": "Visitar sitio"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/ayrca.png",
+        "width": 1366,
+        "height": 657
+      },
+      "cover": "ayrca",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "pozoya",
+      "localized": {
+        "en": {
+          "name": "Pozoya",
+          "category": "Industrial machinery",
+          "alt": "Screenshot of Pozoya",
+          "paragraphs": [
+            "Pozoya website, is an enterprise belongs to Tres Coronas Team. We dedicate to sell and rent mining and construccting machinery."
+          ],
+          "action": {
+            "url": "http://www.pozoya.com/",
+            "label": "Visit site"
+          }
+        },
+        "es": {
+          "name": "Pozoya",
+          "category": "Maquinaria industrial",
+          "alt": "Captura de Pozoya",
+          "paragraphs": [
+            "Sitio web de Pozoya, la cual es una empresa perteneciente al Grupo Tres Coronas de propietarios Suecos dedicados a la Venta y arriendo de maquinaria para minería y construcción"
+          ],
+          "action": {
+            "url": "http://www.pozoya.com/",
+            "label": "Visitar sitio"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/pozoya.png",
+        "width": 1346,
+        "height": 649
+      },
+      "cover": "pozoya",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "innovalec",
+      "localized": {
+        "en": {
+          "name": "Innovalec",
+          "category": "Engineering services",
+          "alt": "Screenshot of Innovalec",
+          "paragraphs": [
+            "Servicios Integrales Innovalec website, top one enterprise in the service of Civil Engineering, steel structures assembly, making and execution of electrical projects."
+          ],
+          "action": {
+            "url": "http://serviciosinnovalec.cl/",
+            "label": "Visit site"
+          }
+        },
+        "es": {
+          "name": "Servicios Integrales Innovalec",
+          "category": "Servicios de ingeniería",
+          "alt": "Captura de Innovalec",
+          "paragraphs": [
+            "Sitio web de Servicios Integrales Innovalec, empresa lider en la prestación de servicio de Obras Civiles Menores, montaje de estructuras metálicas, elaboración y ejecución de proyectos eléctricos."
+          ],
+          "action": {
+            "url": "http://serviciosinnovalec.cl/",
+            "label": "Visitar sitio"
+          },
+          "catalogName": "Innovalec"
+        }
+      },
+      "image": {
+        "src": "/img/projects/servicios_innovalec.png",
+        "width": 1347,
+        "height": 657
+      },
+      "cover": "innovalec",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "tucr3dito",
+      "localized": {
+        "en": {
+          "name": "TuCr3dito",
+          "category": "Financial services",
+          "alt": "Screenshot of TuCr3dito",
+          "paragraphs": [
+            "TuCr3dito website, spanish enterprise developed in finances with many years at the service of our clients, always offering the best credit options at the region, office advisories and dealings with customers attention."
+          ],
+          "action": {
+            "url": "https://www.tucr3dito.com/",
+            "label": "Visit site"
+          }
+        },
+        "es": {
+          "name": "TuCr3dito",
+          "category": "Intermediación financiera",
+          "alt": "Captura de TuCr3dito",
+          "paragraphs": [
+            "Sitio web de TuCr3dito, empresa Española desarrollada en el área del Intermediación financiera con muchos años al servicio de nuestros clientes, ofreciendo siempre las mejores opciones crediticias de la región, asesoría y tramitación con una atención totalmente personalizada y comprometida."
+          ],
+          "action": {
+            "url": "https://www.tucr3dito.com/",
+            "label": "Visitar sitio"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/tucr3dito.png",
+        "width": 1366,
+        "height": 646
+      },
+      "cover": "tucr3dito",
+      "tech": [
+        "WordPress",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "callmemundo",
+      "localized": {
+        "en": {
+          "name": "Callmemundo",
+          "category": "Telecommunications",
+          "alt": "Screenshot of Callmemundo",
+          "paragraphs": [
+            "Callememundo website, enterprise dedicated to internationals connections and communications, with many years in the branch. We have the best equipments and an outstanding team of professionals to offer a high quality service to our clients."
+          ],
+          "action": {
+            "url": "http://callmemundo.com/",
+            "label": "Visit site"
+          }
+        },
+        "es": {
+          "name": "Callmemundo",
+          "category": "Telecomunicaciones",
+          "alt": "Captura de Callmemundo",
+          "paragraphs": [
+            "Sitio web de Callmemundo, empresa dedicada al área de las conexiones y comunicaciones internacionales, con muchos años de experiencia, los mejores equipos tecnológicos y un grupo de excelentes profesionales, para ofrecer un servicio de primera calidad a nuestros clientes. Cuenta con un sistema que permite a los usuarios registrados realizar llamadas internacionales a través de una central telefónica"
+          ],
+          "action": {
+            "url": "http://callmemundo.com/",
+            "label": "Visitar sitio"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/callmemundo.png",
+        "width": 1366,
+        "height": 657
+      },
+      "cover": "callmemundo",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "supplyferro",
+      "localized": {
+        "en": {
+          "name": "Supplyferro",
+          "category": "Energy and engineering",
+          "alt": "Screenshot of Supplyferro",
+          "paragraphs": [
+            "Supplyferro website, business dedicated to the making of solutions that fits our clients through comerce and distribution of engineering, electrinal and energy projects."
+          ]
+        },
+        "es": {
+          "name": "Supplyferro",
+          "category": "Energía e ingeniería",
+          "alt": "Captura de Supplyferro",
+          "paragraphs": [
+            "Sitio web de Supplyferro, empresa creadora de soluciones adaptadas a nuestros clientes a través de la comercialización, distribución y puesta en marcha de proyectos de ingeniería, electrificación, energía, entre otros."
+          ]
+        }
+      },
+      "image": {
+        "src": "/img/projects/supplyferro.png",
+        "width": 1338,
+        "height": 639
+      },
+      "cover": "supplyferro",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "atlas",
+      "localized": {
+        "en": {
+          "name": "Atlas",
+          "category": "Inventory system",
+          "alt": "Screenshot of Atlas",
+          "paragraphs": [
+            "Inventory System"
+          ],
+          "action": {
+            "url": "https://github.com/willian95/atlas",
+            "label": "View source"
+          }
+        },
+        "es": {
+          "name": "Atlas",
+          "category": "Sistema de inventario",
+          "alt": "Captura de Atlas",
+          "paragraphs": [
+            "Sistema de inventario"
+          ],
+          "action": {
+            "url": "https://github.com/willian95/atlas",
+            "label": "Ver código"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/atlas.png",
+        "width": 1350,
+        "height": 659
+      },
+      "cover": "atlas",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "signal",
+      "localized": {
+        "en": {
+          "name": "Signal",
+          "category": "Human resources system",
+          "alt": "Screenshot of Signal",
+          "paragraphs": [
+            "Human Resources System"
+          ],
+          "action": {
+            "url": "https://github.com/willian95/signal",
+            "label": "View source"
+          }
+        },
+        "es": {
+          "name": "Signal",
+          "category": "Sistema de recursos humanos",
+          "alt": "Captura de Signal",
+          "paragraphs": [
+            "Sistema de recursos humanos"
+          ],
+          "action": {
+            "url": "https://github.com/willian95/signal",
+            "label": "Ver código"
+          }
+        }
+      },
+      "image": {
+        "src": "/img/projects/signal.png",
+        "width": 1352,
+        "height": 660
+      },
+      "cover": "signal",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "slug": "zasapp",
+      "localized": {
+        "en": {
+          "name": "Zasapp",
+          "category": "Budget management",
+          "alt": "Screenshot of Zasapp",
+          "paragraphs": [
+            "Budgets system"
+          ]
+        },
+        "es": {
+          "name": "Zasapp",
+          "category": "Gestión de presupuestos",
+          "alt": "Captura de Zasapp",
+          "paragraphs": [
+            "Sistema de gestión de presupuestos"
+          ]
+        }
+      },
+      "image": {
+        "src": "/img/projects/zasapp.png",
+        "width": 1365,
+        "height": 659
+      },
+      "cover": "zasapp",
+      "tech": [
+        "Laravel",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ]
+    }
+  ]
+}

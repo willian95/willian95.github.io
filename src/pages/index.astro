@@ -1,0 +1,9 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import HomeContent from "../components/HomeContentEN.astro";
+import home from "../content/home.json";
+---
+
+<SiteLayout locale="en" {...home.en} alternate="/es/" home>
+  <HomeContent />
+</SiteLayout>

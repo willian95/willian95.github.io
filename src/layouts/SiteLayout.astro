@@ -1,0 +1,64 @@
+---
+import { navigation, otherLocale, type Locale } from "../content/navigation";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternate: string;
+  mainClass?: string;
+  home?: boolean;
+}
+
+const { locale, title, description, alternate, mainClass, home = false } = Astro.props;
+const copy = navigation[locale];
+const language = otherLocale(locale);
+const homeLink = home ? "" : copy.home;
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101513">
+    <meta name="description" content={description}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:image" content={new URL("/img/portfolio-preview.webp", Astro.site)}>
+    <title>{title}</title>
+    <link rel="icon" href="/img/logo.png">
+    <link rel="alternate" hreflang={language} href={alternate}>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
+    {home && <link rel="preload" href="/img/portada-bosque.webp" as="image" fetchpriority="high">}
+    <link rel="stylesheet" href="/css/portfolio.css">
+    <script is:inline src="/js/portfolio.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+    <header class="site-header" id="top">
+      <div class="page-width header-inner">
+        <a class="identity" href={copy.home} aria-label="Willian Rodríguez">
+          <span class="monogram" aria-hidden="true">WR</span><span>Willian Rodríguez</span>
+        </a>
+        <nav class:list={["navbar", { "home-nav": home }]} aria-label={copy.label}>
+          <a href={homeLink + "#portfolio"}>{copy.work}</a>
+          <a href={homeLink + "#about"}>{copy.about}</a>
+          {home && <a href="#services">{copy.services}</a>}
+          {home && <a href="#publications">{copy.articles}</a>}
+          <a href={homeLink + "#contact"}>{copy.contact}</a>
+          <a class="language" href={alternate} lang={language} hreflang={language} aria-label={copy.otherLanguage}>{language.toUpperCase()}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1" class={mainClass}>
+      <slot />
+    </main>
+    <footer class="site-footer page-width">
+      <span>Willian Rodríguez</span>
+      <a class="text-link" href="#top">{copy.backToTop}<span class="arrow" aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

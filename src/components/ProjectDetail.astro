@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import type { ArchiveProject } from "../content/project-routes";
+import { navigation, otherLocale, type Locale } from "../content/navigation";
+
+interface Props {
+  locale: Locale;
+  project: ArchiveProject;
+}
+
+const { locale, project } = Astro.props;
+const copy = navigation[locale];
+const content = project.localized[locale];
+const alternate = navigation[otherLocale(locale)].home + "projects/" + project.slug + "/";
+---
+<SiteLayout locale={locale} title={content.name + " · Willian Rodríguez"} description={content.category} alternate={alternate} mainClass="page-width detail">
+  <a class="text-link back-link" href={copy.home + "projects/"}>{copy.allProjects}<span aria-hidden="true">←</span></a>
+  <article>
+    <header class="detail-title">
+      <p class="eyebrow"><span aria-hidden="true"></span>{content.category}</p>
+      <h1 translate="no">{content.name}</h1>
+    </header>
+    <div class:list={["detail-cover", "project-media--" + project.cover]}>
+      <img {...project.image} alt={content.alt} decoding="async" fetchpriority="high">
+    </div>
+    <div class="detail-copy">
+      <h2>{copy.aboutProject}</h2>
+      {content.paragraphs.map((text) => <p>{text}</p>)}
+      <h3>{copy.technologies}</h3>
+      <ul class="tags" translate="no">
+        {project.tech.map((technology) => <li>{technology}</li>)}
+      </ul>
+      {content.action && <a class="button button-primary" href={content.action.url}>{content.action.label}<span class="arrow" aria-hidden="true">↗</span></a>}
+    </div>
+  </article>
+</SiteLayout>

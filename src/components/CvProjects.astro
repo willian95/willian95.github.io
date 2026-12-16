@@ -1,0 +1,28 @@
+---
+import projects from "../content/projects.json";
+import type { Locale } from "../content/navigation";
+
+interface Props {
+  locale: Locale;
+  featured?: boolean;
+}
+
+const { locale, featured = false } = Astro.props;
+const entries = featured
+  ? projects.current.filter((project) => project.featured)
+  : projects.current;
+const Heading = featured ? "h3" : "h2";
+---
+<ul class={featured ? "work-mosaic" : "project-grid cv-project-grid"}>
+  {entries.map(({ url, name, category }) => (
+    <li class="project-card">
+      <a class="cv-project" href={url}>
+        <div class="cv-project-title"><Heading translate="no">{name}</Heading></div>
+        <div class="cv-project-meta">
+          <p>{category[locale]}</p>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
