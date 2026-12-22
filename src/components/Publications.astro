@@ -1,0 +1,26 @@
+---
+import { articles, articleUrl } from "../content/articles";
+import { navigation, type Locale } from "../content/navigation";
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<section class="section page-width" id="publications" aria-labelledby="publications-title">
+  <div class="section-heading">
+    <h2 id="publications-title">{navigation[locale].articles}</h2>
+  </div>
+  <div class="publication-grid">
+    {articles.map((article) => {
+      const { title, description } = article.localized[locale].frontmatter;
+      return (
+        <article class="publication" id={article.id}>
+          <a class="publication-link" href={articleUrl(locale, article)} aria-labelledby={`${article.id}-title`}>
+            <img src={article.image} width="840" height="560" alt="" loading="lazy" decoding="async">
+            <h3 id={`${article.id}-title`}>{title}</h3>
+            <p>{description}</p>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+</section>

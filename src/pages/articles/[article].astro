@@ -1,0 +1,12 @@
+---
+import ArticlePage from "../../components/ArticlePage.astro";
+import { articlePaths } from "../../content/articles";
+
+export function getStaticPaths() {
+  return articlePaths("en");
+}
+
+const { article } = Astro.props;
+---
+
+<ArticlePage locale="en" {article} />

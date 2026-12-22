@@ -1,6 +1,7 @@
 ---
 import HomeIntro from "./HomeIntro.astro";
 import FeaturedProjects from "./FeaturedProjects.astro";
+import Publications from "./Publications.astro";
 ---
 
 <HomeIntro locale="en" />
@@ -98,49 +99,7 @@ import FeaturedProjects from "./FeaturedProjects.astro";
   </ul>
 </section>
 
-<section class="section page-width" id="publications" aria-labelledby="publications-title">
-  <div class="section-heading">
-    <h2 id="publications-title">Articles</h2>
-  </div>
-  <div class="publication-grid">
-    <article class="publication" id="how-web-pages-work">
-      <img src="/img/publications/web.webp" width="840" height="560" alt="" loading="lazy" decoding="async">
-      <details>
-        <summary><h3>What happens when you open a web page? <span aria-hidden="true"></span></h3></summary>
-        <div class="publication-copy">
-          <p>When you tap a link, your browser asks a server, a computer that responds over the internet, for the page. Your browser uses what it receives to display the text, images, and buttons.</p>
-          <p>A slow page may be downloading large photos or waiting for the server to reply. That is why it helps to test a website using your phone’s mobile data.</p>
-          <p class="publication-credit">Photo by <a href="https://www.pexels.com/photo/top-view-of-person-working-on-laptop-at-desk-36764556/">Vitaly Gariev (Pexels)</a></p>
-          <p class="publication-permalink"><a href="#how-web-pages-work" aria-label="Link to this article — What happens when you open a web page?">Link to this article</a></p>
-        </div>
-      </details>
-    </article>
-    <article class="publication" id="mobile-website-check">
-      <img src="/img/publications/movil.webp" width="840" height="560" alt="" loading="lazy" decoding="async">
-      <details>
-        <summary><h3>How to tell if a website works well on a phone <span aria-hidden="true"></span></h3></summary>
-        <div class="publication-copy">
-          <p>Open the site on your phone and try a specific task, such as finding opening hours, reading an article, or sending a message. Can you do it without zooming in or scrolling sideways?</p>
-          <p>Try tapping buttons that sit close together. If you hit the wrong one, they may need more room. Asking someone else to try the same task often reveals steps you take for granted.</p>
-          <p class="publication-credit">Photo by <a href="https://www.pexels.com/photo/close-up-shot-of-a-person-using-a-cellphone-7971684/">Darlene Alderson (Pexels)</a></p>
-          <p class="publication-permalink"><a href="#mobile-website-check" aria-label="Link to this article — How to tell if a website works well on a phone">Link to this article</a></p>
-        </div>
-      </details>
-    </article>
-    <article class="publication" id="plan-your-website">
-      <img src="/img/publications/planificar.webp" width="840" height="560" alt="" loading="lazy" decoding="async">
-      <details>
-        <summary><h3>What to prepare before building your website <span aria-hidden="true"></span></h3></summary>
-        <div class="publication-copy">
-          <p>In one sentence, write down what you want visitors to do. They might want to see your work, check prices, or contact you. That sentence helps you decide what to put first.</p>
-          <p>Gather your text, photos you have permission to use, and a way for people to reach you. For a first version, start by organizing that material and checking whether someone can find what they came for.</p>
-          <p class="publication-credit">Photo by <a href="https://www.pexels.com/photo/businesswoman-writing-thoughts-in-empty-notebook-near-laptop-and-coffee-7034449/">George Milton (Pexels)</a></p>
-          <p class="publication-permalink"><a href="#plan-your-website" aria-label="Link to this article — What to prepare before building your website">Link to this article</a></p>
-        </div>
-      </details>
-    </article>
-  </div>
-</section>
+<Publications locale="en" />
 
 <section class="contact page-width" id="contact" aria-labelledby="contact-title">
   <h2 id="contact-title">Let’s talk</h2>

@@ -6,11 +6,12 @@ interface Props {
   title: string;
   description: string;
   alternate: string;
+  previewImage?: string;
   mainClass?: string;
   home?: boolean;
 }
 
-const { locale, title, description, alternate, mainClass, home = false } = Astro.props;
+const { locale, title, description, alternate, previewImage = "/img/portfolio-preview.webp", mainClass, home = false } = Astro.props;
 const copy = navigation[locale];
 const language = otherLocale(locale);
 const homeLink = home ? "" : copy.home;
@@ -24,7 +25,7 @@ const homeLink = home ? "" : copy.home;
     <meta name="description" content={description}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:image" content={new URL("/img/portfolio-preview.webp", Astro.site)}>
+    <meta property="og:image" content={new URL(previewImage, Astro.site)}>
     <title>{title}</title>
     <link rel="icon" href="/img/logo.png">
     <link rel="alternate" hreflang={language} href={alternate}>
@@ -36,7 +37,6 @@ const homeLink = home ? "" : copy.home;
     {home && <>
       <script is:inline src="/js/hairline-kernel.js" defer></script>
       <script is:inline src="/js/server-rack.js" type="module"></script>
-      <script is:inline src="/js/portfolio.js" defer></script>
     </>}
   </head>
   <body>
