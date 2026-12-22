@@ -116,12 +116,16 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 .site-footer { color: var(--muted); font-size: 0.875rem; }
 
 .welcome {
-  --welcome-bottom: clamp(24px, 5vw, 72px);
+  --site-header-height: 76px;
+  --welcome-bottom: clamp(24px, min(5vw, 8svh), 72px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-block-size: calc(100vh - var(--site-header-height));
+  min-block-size: calc(100svh - var(--site-header-height));
+  align-content: center;
   align-items: center;
   gap: var(--gap);
-  padding-block: clamp(24px, 5vw, 72px) var(--welcome-bottom);
+  padding-block: var(--welcome-bottom);
 }
 
 .welcome h1 {
@@ -142,7 +146,7 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 
 .server-rack {
   padding-block: 1.5rem;
-  background: var(--panel);
+  background: radial-gradient(ellipse at 50% 55%, var(--raised), var(--panel) 74%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -169,6 +173,7 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 .server-rack .lo { stroke: var(--rack-seam); }
 .server-rack .nf { fill: none; }
 .server-rack .hi { stroke: var(--accent); }
+.server-rack .rack-grid { opacity: 0.35; }
 
 .hero {
   display: grid;
@@ -452,6 +457,7 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 
 @media (max-width: 820px) {
   .header-inner { flex-wrap: wrap; gap: 0 24px; padding-block: 4px; }
+  .welcome { --site-header-height: 97px; }
   .welcome h1 { font-size: clamp(4rem, 11vw, 6rem); }
   .work-mosaic,
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -460,6 +466,7 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 @media (max-width: 620px) {
   .welcome, .hero, .split, .publication-grid { grid-template-columns: minmax(0, 1fr); }
   .welcome {
+    --site-header-height: 141px;
     --welcome-bottom: 32px;
     padding-block-start: 40px;
   }
@@ -478,13 +485,22 @@ h3 { font-size: 1.125rem; font-weight: 600; }
   .home-nav a { overflow-wrap: anywhere; }
 }
 
+@media (max-width: 620px) and (max-height: 750px) {
+  .welcome {
+    --welcome-bottom: 24px;
+    padding-block-start: 24px;
+  }
+
+  .server-rack { padding-block: 0.75rem; }
+}
+
 @media (max-width: 420px) {
   .project-grid, .work-mosaic, .services-list { grid-template-columns: minmax(0, 1fr); }
   .services-list li:nth-child(n + 2) { padding-block-start: 16px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Give the panel room to stay at the top while the hero's bottom padding scrolls away. */
+  /* The extra track lets the panel linger without extending the section. */
   .server-rack-track {
     margin-block-end: calc(-1 * var(--welcome-bottom));
   }
@@ -497,7 +513,7 @@ h3 { font-size: 1.125rem; font-weight: 600; }
 
   .server-rack {
     position: sticky;
-    inset-block-start: 0;
+    inset-block-start: clamp(12px, 13svh, 120px);
   }
 
   .button, .text-link, .cv-project {
