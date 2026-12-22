@@ -20,7 +20,7 @@ const homeLink = home ? "" : copy.home;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101513">
+    <meta name="theme-color" content="#08090f">
     <meta name="description" content={description}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
@@ -30,18 +30,21 @@ const homeLink = home ? "" : copy.home;
     <link rel="alternate" hreflang={language} href={alternate}>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="preload" href="/fonts/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
-    {home && <link rel="preload" href="/img/portada-bosque.webp" as="image" fetchpriority="high">}
     <link rel="stylesheet" href="/css/portfolio.css">
-    <script is:inline src="/js/portfolio.js" defer></script>
+    {home && <>
+      <script is:inline src="/js/hairline-kernel.js" defer></script>
+      <script is:inline src="/js/server-rack.js" type="module"></script>
+      <script is:inline src="/js/portfolio.js" defer></script>
+    </>}
   </head>
   <body>
     <a class="skip-link" href="#main">{copy.skip}</a>
     <header class="site-header" id="top">
       <div class="page-width header-inner">
         <a class="identity" href={copy.home} aria-label="Willian Rodríguez">
-          <span class="monogram" aria-hidden="true">WR</span><span>Willian Rodríguez</span>
+          Willian Rodríguez
         </a>
         <nav class:list={["navbar", { "home-nav": home }]} aria-label={copy.label}>
           <a href={homeLink + "#portfolio"}>{copy.work}</a>
@@ -49,7 +52,7 @@ const homeLink = home ? "" : copy.home;
           {home && <a href="#services">{copy.services}</a>}
           {home && <a href="#publications">{copy.articles}</a>}
           <a href={homeLink + "#contact"}>{copy.contact}</a>
-          <a class="language" href={alternate} lang={language} hreflang={language} aria-label={copy.otherLanguage}>{language.toUpperCase()}</a>
+          <a class="language" href={alternate} lang={language} hreflang={language} aria-label={copy.otherLanguage}>{copy.otherLanguage}</a>
         </nav>
       </div>
     </header>
@@ -58,7 +61,7 @@ const homeLink = home ? "" : copy.home;
     </main>
     <footer class="site-footer page-width">
       <span>Willian Rodríguez</span>
-      <a class="text-link" href="#top">{copy.backToTop}<span class="arrow" aria-hidden="true">↑</span></a>
+      <a class="text-link" href="#top">{copy.backToTop}</a>
     </footer>
   </body>
 </html>

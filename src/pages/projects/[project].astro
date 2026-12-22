@@ -1,9 +1,0 @@
----
-import ProjectDetail from "../../components/ProjectDetail.astro";
-import { projectPaths } from "../../content/project-routes";
-
-export const getStaticPaths = projectPaths;
-const { project } = Astro.props;
----
-
-<ProjectDetail locale="en" project={project} />

@@ -1,40 +1,14 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CvProjects from "./CvProjects.astro";
-import projects from "../content/projects.json";
 import { navigation, otherLocale, type Locale } from "../content/navigation";
 const { locale } = Astro.props as { locale: Locale };
 const copy = navigation[locale];
-const root = copy.home + "projects/";
 ---
 <SiteLayout locale={locale} title={copy.allProjects + " · Willian Rodríguez"} description={copy.catalogDescription} alternate={navigation[otherLocale(locale)].home + "projects/"} mainClass="page-width listing">
   <div class="section-heading">
     <h1>{copy.allProjects}</h1>
-    <a class="text-link" href="https://github.com/willian95">GitHub<span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="text-link" href="https://github.com/willian95">GitHub</a>
   </div>
   <CvProjects locale={locale} />
-  <section class="section project-archive" aria-labelledby="project-archive-title">
-    <h2 id="project-archive-title">{copy.archive}</h2>
-    <ul class="project-grid">
-      {projects.archive.map(({ slug, cover, localized, image }) => {
-        const project = localized[locale];
-        return (
-          <li class="project-card" data-reveal>
-            <a href={root + slug + "/"}>
-              <div class:list={["project-media", "project-media--" + cover]}>
-                <img {...image} alt="" loading="lazy" decoding="async">
-              </div>
-              <div class="project-caption">
-                <div>
-                  <h3 class="project-name" translate="no">{project.catalogName ?? project.name}</h3>
-                  <p>{project.category}</p>
-                </div>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-  </section>
 </SiteLayout>

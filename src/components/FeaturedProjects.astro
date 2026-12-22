@@ -4,10 +4,10 @@ import { navigation, type Locale } from "../content/navigation";
 const { locale } = Astro.props as { locale: Locale };
 const copy = navigation[locale];
 ---
-<section class="work-showcase" id="portfolio" aria-labelledby="work-title">
+<section class="section work-showcase page-width" id="portfolio" aria-labelledby="work-title">
   <div class="work-intro">
     <h2 id="work-title">{copy.featured}</h2>
-    <a class="button button-outline" href={copy.home + "projects/"}>{copy.allProjects}<span class="arrow" aria-hidden="true">↗</span></a>
+    <a class="button button-outline" href={copy.home + "projects/"}>{copy.allProjects}</a>
   </div>
   <CvProjects locale={locale} featured />
 </section>

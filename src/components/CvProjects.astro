@@ -9,17 +9,19 @@ interface Props {
 
 const { locale, featured = false } = Astro.props;
 const entries = featured
-  ? projects.current.filter((project) => project.featured)
+  ? projects.current
+      .filter((project) => project.featuredOrder > 0)
+      .sort((first, second) => first.featuredOrder - second.featuredOrder)
   : projects.current;
 const Heading = featured ? "h3" : "h2";
 ---
 <ul class={featured ? "work-mosaic" : "project-grid cv-project-grid"}>
-  {entries.map(({ url, name, category }) => (
+  {entries.map(({ url, name, category, catalogLabel }) => (
     <li class="project-card">
       <a class="cv-project" href={url}>
         <div class="cv-project-title"><Heading translate="no">{name}</Heading></div>
         <div class="cv-project-meta">
-          <p>{category[locale]}</p>
+          <p>{featured ? category[locale] : catalogLabel ?? category[locale]}</p>
           <span aria-hidden="true">↗</span>
         </div>
       </a>

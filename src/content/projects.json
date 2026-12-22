@@ -7,7 +7,7 @@
         "en": "Corporate mobility",
         "es": "Movilidad corporativa"
       },
-      "featured": true
+      "featuredOrder": 1
     },
     {
       "url": "https://amobamedic.com/",
@@ -16,7 +16,7 @@
         "en": "Clinical management",
         "es": "Gestión clínica"
       },
-      "featured": true
+      "featuredOrder": 2
     },
     {
       "url": "https://encontretrabajo.cl/",
@@ -25,7 +25,7 @@
         "en": "Job portal in Chile",
         "es": "Portal de empleo en Chile"
       },
-      "featured": true
+      "featuredOrder": 3
     },
     {
       "url": "https://lyccourier.info/",
@@ -34,7 +34,7 @@
         "en": "Logistics portal",
         "es": "Portal de logística"
       },
-      "featured": false
+      "featuredOrder": 0
     },
     {
       "url": "https://binnops.com/",
@@ -43,7 +43,7 @@
         "en": "Industrial digital twins",
         "es": "Gemelos digitales industriales"
       },
-      "featured": true
+      "featuredOrder": 0
     },
     {
       "url": "https://rymveterinaria.com/",
@@ -52,7 +52,7 @@
         "en": "Veterinary services and store",
         "es": "Servicios veterinarios y tienda"
       },
-      "featured": true
+      "featuredOrder": 5
     },
     {
       "url": "https://saludelearning.com/",
@@ -61,7 +61,17 @@
         "en": "Online learning",
         "es": "Formación en línea"
       },
-      "featured": true
+      "featuredOrder": 6
+    },
+    {
+      "url": "https://tehospeda.com/",
+      "name": "TeHospeda",
+      "category": {
+        "en": "Hotel management",
+        "es": "Gestión hotelera"
+      },
+      "catalogLabel": "tehospeda.com",
+      "featuredOrder": 4
     }
   ],
   "archive": [
