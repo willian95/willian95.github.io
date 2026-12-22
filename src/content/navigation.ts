@@ -16,7 +16,8 @@ export const navigation = {
     featured: "Selected work",
     aboutProject: "About the project",
     technologies: "Technologies",
-    catalogDescription: "Software development portfolio.",
+    catalogTitle: "Software Development Projects",
+    catalogDescription: "Explore software projects by Willian Rodríguez, including corporate mobility platforms, clinical management systems, job portals and online learning.",
   },
   es: {
     skip: "Saltar al contenido",
@@ -33,7 +34,8 @@ export const navigation = {
     featured: "Proyectos destacados",
     aboutProject: "Sobre el proyecto",
     technologies: "Tecnologías",
-    catalogDescription: "Portafolio de desarrollo de software.",
+    catalogTitle: "Proyectos de desarrollo de software",
+    catalogDescription: "Explora los proyectos de software de Willian Rodríguez en movilidad corporativa, gestión clínica, portales de empleo y formación en línea.",
   },
 } satisfies Record<Locale, Record<string, string>>;
 

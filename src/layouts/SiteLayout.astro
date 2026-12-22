@@ -7,14 +7,52 @@ interface Props {
   description: string;
   alternate: string;
   previewImage?: string;
+  articleTitle?: string;
   mainClass?: string;
   home?: boolean;
 }
 
-const { locale, title, description, alternate, previewImage = "/img/portfolio-preview.webp", mainClass, home = false } = Astro.props;
+const {
+  locale, title, description, alternate, previewImage = "/img/portfolio-preview.webp",
+  articleTitle, mainClass, home = false,
+} = Astro.props;
 const copy = navigation[locale];
 const language = otherLocale(locale);
 const homeLink = home ? "" : copy.home;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, "/"), Astro.site).href;
+const alternateUrl = new URL(alternate, Astro.site).href;
+const imageUrl = new URL(previewImage, Astro.site).href;
+const person = {
+  "@type": "Person",
+  "@id": new URL("/#willian-rodriguez", Astro.site).href,
+  name: "Willian Rodríguez",
+  url: new URL(copy.home, Astro.site).href,
+};
+
+const structuredData = home ? {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: canonical,
+  inLanguage: locale,
+  mainEntity: {
+    ...person,
+    description,
+    image: new URL("/img/willian-portrait.webp", Astro.site).href,
+    sameAs: [
+      "https://github.com/willian95",
+      "https://www.linkedin.com/in/willian-rodriguez-159b85113",
+    ],
+  },
+} : articleTitle ? {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: articleTitle,
+  description,
+  image: imageUrl,
+  inLanguage: locale,
+  mainEntityOfPage: canonical,
+  author: person,
+} : undefined;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -23,12 +61,22 @@ const homeLink = home ? "" : copy.home;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#08090f">
     <meta name="description" content={description}>
+    <link rel="canonical" href={canonical}>
+    <link rel="alternate" hreflang={locale} href={canonical}>
+    <link rel="alternate" hreflang={language} href={alternateUrl}>
+    <link rel="alternate" hreflang="x-default" href={locale === "en" ? canonical : alternateUrl}>
+    <meta property="og:type" content={articleTitle ? "article" : "website"}>
+    <meta property="og:site_name" content={person.name}>
+    <meta property="og:url" content={canonical}>
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
-    <meta property="og:image" content={new URL(previewImage, Astro.site)}>
+    <meta property="og:image" content={imageUrl}>
+    <meta name="twitter:card" content="summary_large_image">
+    {structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")} />
+    )}
     <title>{title}</title>
     <link rel="icon" href="/img/logo.png">
-    <link rel="alternate" hreflang={language} href={alternate}>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
